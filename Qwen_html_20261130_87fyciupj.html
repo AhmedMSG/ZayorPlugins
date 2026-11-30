@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>مولد بلقنات ماين كرافت - سهل وبسيط</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+  body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #fff;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+  h1 { text-align: center; font-size: 2.5em; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+  .subtitle { text-align: center; margin-bottom: 30px; font-size: 1.2em; opacity: 0.9; }
+  
+  .card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    color: #333;
+  }
+  
+  h2 { color: #667eea; margin-bottom: 15px; font-size: 1.5em; }
+  h3 { color: #764ba2; margin: 15px 0 10px; }
+  
+  .steps {
+    background: #f8f9fa;
+    border-right: 4px solid #667eea;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+  }
+  .steps ol { margin-right: 20px; line-height: 1.8; }
+  .steps li { margin: 8px 0; }
+  
+  .example-box {
+    background: #e3f2fd;
+    border: 2px solid #2196f3;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .example-box:hover {
+    background: #bbdefb;
+    transform: translateX(-5px);
+  }
+  .example-box strong { color: #1976d2; }
+  
+  textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 15px;
+    border: 2px solid #667eea;
+    border-radius: 10px;
+    font-size: 15px;
+    resize: vertical;
+    font-family: inherit;
+  }
+  
+  .btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 10px 5px;
+    transition: transform 0.2s;
+    box-shadow: 0 4px 15px rgba(102,126,234,0.4);
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(102,126,234,0.6); }
+  .btn:active { transform: translateY(0); }
+  
+  .result {
+    background: #fff;
+    border: 2px solid #4caf50;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+    display: none;
+  }
+  .result.show { display: block; }
+  
+  .code-block {
+    background: #263238;
+    color: #aed581;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    margin: 10px 0;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+  
+  .warning {
+    background: #fff3cd;
+    border: 2px solid #ffc107;
+    color: #856404;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+  }
+  
+  .success {
+    background: #d4edda;
+    border: 2px solid #28a745;
+    color: #155724;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+  }
+  
+  .tab-buttons { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 10px 20px;
+    background: #e0e0e0;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+  }
+  .tab-btn.active { background: #667eea; color: #fff; }
+  
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  
+  .item-editor {
+    background: #f5f5f5;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+  }
+  .item-editor label { display: block; margin: 8px 0 5px; font-weight: bold; color: #555; }
+  .item-editor input, .item-editor textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+  .item-editor textarea { min-height: 60px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>⚔️ مولد بلقنات ماين كرافت</h1>
+  <p class="subtitle">اسهل طريقة تسوي بلقن لسيرفرك!</p>
+
+  <!-- الخطوة 1: اختر مثال -->
+  <div class="card">
+    <h2>📋 الخطوة 1: اختر مثال جاهز أو اكتب طلبك</h2>
+    <p>اختر واحد من الأمثلة الجاهزة (اضغط عليه) أو اكتب وصفك الخاص:</p>
+    
+    <div class="example-box" onclick="useExample('بلقن يضيف سيف ناري قوي يعطي اللاعب سرعة وقوة النار لمدة 10 ثواني')">
+      <strong>🔥 سيف ناري:</strong> يضيف سيف يعطي Speed و Fire Resistance
+    </div>
+    
+    <div class="example-box" onclick="useExample('بلقن نظام كيتات فيه 3 كيتات: مبتدئ (خشب)، محارب (حديد)، أسطوري (الماس)')">
+      <strong>🎁 كيتات:</strong> 3 كيتات بمستويات مختلفة
+    </div>
+    
+    <div class="example-box" onclick="useExample('بلقن يضيف 3 سيوف سحرية: سيف الجليد (يبطئ الأعداء)، سيف البرق (يعطي سرعة)، سيف الظلام (يعطي قوة)')">
+      <strong>⚡ سيوف سحرية:</strong> 3 سيوف بقوى مختلفة
+    </div>
+    
+    <div class="example-box" onclick="useExample('بلقن نظام رتب: VIP (سيف حديد)، MVP (سيف الماس)، Legend (سيف نيذرايت)')">
+      <strong>👑 نظام رتب:</strong> رتب مختلفة بأسلحة مختلفة
+    </div>
+
+    <h3 style="margin-top:20px;">أو اكتب طلبك الخاص:</h3>
+    <textarea id="userPrompt" placeholder="مثال: بلقن يضيف عصا سحرية تعطي اللاعب طيران لمدة 30 ثانية..."></textarea>
+  </div>
+
+  <!-- الخطوة 2: توليد البلجن -->
+  <div class="card">
+    <h2>🚀 الخطوة 2: ولّد البلجن</h2>
+    <p>بعد ما تكتب الوصف، اضغط الزر وراح نسوي لك البلجن:</p>
+    <button class="btn" onclick="generatePlugin()">✨ ولّد البلجن الآن</button>
+    
+    <div class="warning">
+      <strong>⚠️ ملاحظة مهمة:</strong> هالموقع يولّد لك الكود الجاهز. عشان تشغله في سيرفرك، تحتاج:
+      <ul style="margin-top:10px; margin-right:20px;">
+        <li>برنامج <strong>Java Development Kit (JDK 17+)</strong> - <a href="https://adoptium.net/" target="_blank" style="color:#1976d2;">حمّله من هنا</a></li>
+        <li>برنامج <strong>Maven</strong> - <a href="https://maven.apache.org/download.cgi" target="_blank" style="color:#1976d2;">حمّله من هنا</a></li>
+        <li>سيرفر ماين كرافت (Spigot/Paper)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- الخطوة 3: النتيجة -->
+  <div class="card result" id="resultCard">
+    <h2>✅ الخطوة 3: بلقنك جاهز!</h2>
+    
+    <div class="tab-buttons">
+      <button class="tab-btn active" onclick="showTab('code')">💻 الكود</button>
+      <button class="tab-btn" onclick="showTab('items')">🎒 تعديل الـ Items</button>
+      <button class="tab-btn" onclick="showTab('instructions')">📖 طريقة التركيب</button>
+    </div>
+
+    <!-- تبويب الكود -->
+    <div class="tab-content active" id="codeTab">
+      <h3>📄 ملف Main.java:</h3>
+      <div class="code-block" id="codeDisplay"></div>
+      <button class="btn" onclick="copyCode()">📋 نسخ الكود</button>
+      
+      <h3 style="margin-top:20px;">📄 ملف plugin.yml:</h3>
+      <div class="code-block" id="ymlDisplay"></div>
+      <button class="btn" onclick="copyYml()">📋 نسخ plugin.yml</button>
+    </div>
+
+    <!-- تبويب تعديل الـ items -->
+    <div class="tab-content" id="itemsTab">
+      <h3>🎒 عدّل خصائص الـ Items:</h3>
+      <p style="color:#666; margin-bottom:15px;">غيّر أي شيء تبيه وراح ينحفظ تلقائياً:</p>
+      <div id="itemsContainer"></div>
+      <button class="btn" onclick="applyChanges()" style="margin-top:15px;">💾 حفظ التغييرات</button>
+    </div>
+
+    <!-- تبويب التعليمات -->
+    <div class="tab-content" id="instructionsTab">
+      <h3>📖 كيف تركب البلجن في سيرفرك:</h3>
+      
+      <div class="steps">
+        <h4>الطريقة السهلة (بدون برمجة):</h4>
+        <ol>
+          <li>افتح <strong>Notepad</strong> أو أي محرر نصوص</li>
+          <li>انسخ كود <strong>Main.java</strong> والصقه</li>
+          <li>احفظ الملف باسم <strong>Main.java</strong></li>
+          <li>انسخ كود <strong>plugin.yml</strong> والصقه في ملف ثاني</li>
+          <li>احفظه باسم <strong>plugin.yml</strong></li>
+          <li>استخدم موقع <a href="https://www.jdoodle.com/online-java-compiler/" target="_blank" style="color:#1976d2;">JDoodle</a> لترجمة الكود (أو استخدم Maven لو تعرف)</li>
+          <li>حط الملف النهائي في مجلد <strong>plugins</strong> في سيرفرك</li>
+          <li>شغّل السيرفر واستمتع!</li>
+        </ol>
+      </div>
+
+      <div class="steps">
+        <h4>الطريقة الاحترافية (Maven):</h4>
+        <ol>
+          <li>سوّي مجلد جديد باسم البلجن</li>
+          <li>insideه سوّي هيكل Maven:
+            <ul style="margin-right:20px; margin-top:5px;">
+              <li><code>src/main/java/</code> - حط فيه Main.java</li>
+              <li><code>src/main/resources/</code> - حط فيه plugin.yml</li>
+            </ul>
+          </li>
+          <li>افتح Terminal في المجلد</li>
+          <li>اكتب: <code>mvn clean package</code></li>
+          <li>راح يطلع ملف JAR في مجلد <code>target/</code></li>
+          <li>حط الـ JAR في مجلد plugins في سيرفرك</li>
+        </ol>
+      </div>
+
+      <div class="success">
+        <strong>💡 نصيحة:</strong> لو تبي طريقة أسهل، استخدم مواقع زي:
+        <ul style="margin-top:10px; margin-right:20px;">
+          <li><a href="https://www.spigotmc.org/" target="_blank" style="color:#155724;">SpigotMC</a> - دور على بلقنات جاهزة</li>
+          <li><a href="https://www.mc-market.org/" target="_blank" style="color:#155724;">MC-Market</a> - بلقنات مجانية ومدفوعة</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let pluginData = {
+  code: '',
+  yml: '',
+  items: []
+};
+
+function useExample(text) {
+  document.getElementById('userPrompt').value = text;
+}
+
+function generatePlugin() {
+  const prompt = document.getElementById('userPrompt').value.trim();
+  if (!prompt) {
+    alert('❌ اكتب وصف البلجن أولاً!');
+    return;
+  }
+
+  // توليد كود بسيط بناءً على الوصف
+  const pluginName = generatePluginName(prompt);
+  const items = extractItems(prompt);
+  
+  let code = generateJavaCode(pluginName, items);
+  let yml = generatePluginYml(pluginName);
+  
+  pluginData = { code, yml, items };
+  
+  document.getElementById('codeDisplay').textContent = code;
+  document.getElementById('ymlDisplay').textContent = yml;
+  renderItems(items);
+  
+  document.getElementById('resultCard').classList.add('show');
+  document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+}
+
+function generatePluginName(prompt) {
+  const words = prompt.split(' ');
+  const name = words.slice(0, 3).join('').replace(/[^a-zA-Z]/g, '');
+  return name || 'CustomPlugin';
+}
+
+function extractItems(prompt) {
+  const items = [];
+  
+  // كشف بسيط للـ items من النص
+  if (prompt.includes('سيف') || prompt.includes('sword')) {
+    items.push({
+      name: 'MagicSword',
+      type: 'DIAMOND_SWORD',
+      displayName: '§6السيف السحري',
+      lore: ['§7سيف قوي يعطي قوى خاصة', '§eاضغط كليك يمين للاستخدام']
+    });
+  }
+  
+  if (prompt.includes('عصا') || prompt.includes('wand')) {
+    items.push({
+      name: 'MagicWand',
+      type: 'BLAZE_ROD',
+      displayName: '§bالعصا السحرية',
+      lore: ['§7عصا تعطي قوى سحرية', '§eاضغط كليك يمين للاستخدام']
+    });
+  }
+  
+  if (prompt.includes('درع') || prompt.includes('armor')) {
+    items.push({
+      name: 'MagicArmor',
+      type: 'DIAMOND_CHESTPLATE',
+      displayName: '§5الدرع السحري',
+      lore: ['§7درع قوي يحميك', '§eالبسه للحصول على الحماية']
+    });
+  }
+  
+  // لو ما لقينا شيء، نضيف item افتراضي
+  if (items.length === 0) {
+    items.push({
+      name: 'SpecialItem',
+      type: 'DIAMOND',
+      displayName: '§aالعنصر الخاص',
+      lore: ['§7عنصر خاص من البلجن', '§eاستخدمه بحكمة']
+    });
+  }
+  
+  return items;
+}
+
+function generateJavaCode(pluginName, items) {
+  let itemsCode = '';
+  items.forEach((item, idx) => {
+    itemsCode += `
+        // ${item.name}
+        ItemStack ${item.name.toLowerCase()} = new ItemStack(Material.${item.type});
+        ItemMeta ${item.name.toLowerCase()}Meta = ${item.name.toLowerCase()}.getItemMeta();
+        ${item.name.toLowerCase()}Meta.setDisplayName("${item.displayName}");
+        ${item.name.toLowerCase()}Meta.setLore(Arrays.asList(${item.lore.map(l => `"${l}"`).join(', ')}));
+        ${item.name.toLowerCase()}.setItemMeta(${item.name.toLowerCase()}Meta);
+        ${item.name.toLowerCase()}Meta.addEnchant(Enchantment.DAMAGE_ALL, 5, true);
+        ${item.name.toLowerCase()}Meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+        ${item.name.toLowerCase()}.setItemMeta(${item.name.toLowerCase()}Meta);
+        
+        // أضف الـ ${item.name} للاعب
+        player.getInventory().addItem(${item.name.toLowerCase()});
+`;
+  });
+
+  return `package com.example.${pluginName.toLowerCase()};
+
+import org.bukkit.Material;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemFlag;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.plugin.java.JavaPlugin;
+import java.util.Arrays;
+
+public class Main extends JavaPlugin {
+    
+    @Override
+    public void onEnable() {
+        getLogger().info("§a${pluginName} تم تفعيله بنجاح!");
+    }
+    
+    @Override
+    public void onDisable() {
+        getLogger().info("§c${pluginName} تم إيقافه!");
+    }
+    
+    @Override
+    public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
+        if (cmd.getName().equalsIgnoreCase("getitems")) {
+            if (!(sender instanceof Player)) {
+                sender.sendMessage("§cهذا الأمر للاعبين فقط!");
+                return true;
+            }
+            
+            Player player = (Player) sender;
+${itemsCode}
+            player.sendMessage("§aتم إعطاؤك العناصر!");
+            return true;
+        }
+        return false;
+    }
+}`;
+}
+
+function generatePluginYml(pluginName) {
+  return `name: ${pluginName}
+version: 1.0
+main: com.example.${pluginName.toLowerCase()}.Main
+api-version: 1.20
+author: YourName
+description: بلقن مخصص من مولد البلقنات
+
+commands:
+  getitems:
+    description: احصل على العناصر الخاصة
+    usage: /getitems
+    permission: ${pluginName.toLowerCase()}.use
+
+permissions:
+  ${pluginName.toLowerCase()}.use:
+    description: يسمح باستخدام أوامر البلقن
+    default: true`;
+}
+
+function renderItems(items) {
+  const container = document.getElementById('itemsContainer');
+  container.innerHTML = '';
+  
+  items.forEach((item, idx) => {
+    const div = document.createElement('div');
+    div.className = 'item-editor';
+    div.innerHTML = `
+      <h4 style="color:#667eea; margin-bottom:10px;">${item.name}</h4>
+      <label>اسم العرض (مع ألوان §):</label>
+      <input type="text" value="${item.displayName}" onchange="updateItem(${idx}, 'displayName', this.value)">
+      
+      <label>النوع (Material):</label>
+      <input type="text" value="${item.type}" onchange="updateItem(${idx}, 'type', this.value)">
+      
+      <label>الوصف (Lore) - سطر لكل سطر:</label>
+      <textarea onchange="updateItemLore(${idx}, this.value)">${item.lore.join('\n')}</textarea>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function updateItem(idx, field, value) {
+  pluginData.items[idx][field] = value;
+}
+
+function updateItemLore(idx, value) {
+  pluginData.items[idx].lore = value.split('\n').filter(l => l.trim());
+}
+
+function applyChanges() {
+  // إعادة توليد الكود بالتغييرات الجديدة
+  const newCode = generateJavaCode(generatePluginName(document.getElementById('userPrompt').value), pluginData.items);
+  pluginData.code = newCode;
+  document.getElementById('codeDisplay').textContent = newCode;
+  alert('✅ تم حفظ التغييرات!');
+}
+
+function showTab(tabName) {
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+  
+  event.target.classList.add('active');
+  document.getElementById(tabName + 'Tab').classList.add('active');
+}
+
+function copyCode() {
+  navigator.clipboard.writeText(pluginData.code);
+  alert('✅ تم نسخ الكود!');
+}
+
+function copyYml() {
+  navigator.clipboard.writeText(pluginData.yml);
+  alert('✅ تم نسخ plugin.yml!');
+}
+</script>
+</body>
+</html>
